@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia de Conteúdo — Isabelle Cavalcante</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF0047;
+  --pink-dark: #cc003a;
+  --pink-dim: rgba(255,0,71,0.09);
+  --pink-border: rgba(255,0,71,0.28);
+  --black: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1c1c1c;
+  --card-top: linear-gradient(135deg,#1a0008 0%,#1e0010 100%);
+  --line: #252525;
+  --text: #e0e0e0;
+  --muted: #777;
+  --muted2: #444;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,10,0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid var(--pink);
+  padding: 0 40px; height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 4px 40px rgba(255,0,71,0.12);
+}
+
+.header-left { display: flex; align-items: center; gap: 18px; }
+
+.logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 4px; color: var(--white);
+}
+
+.logo-sep { width: 1px; height: 20px; background: var(--muted2); }
+
+.logo-sub {
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.chip {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 5px 13px; border-radius: 100px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+
+.chip-live {
+  border-color: var(--pink-border); color: var(--pink);
+  background: var(--pink-dim);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.chip-live::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--pink);
+  animation: blink 1.4s ease infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; padding: 68px 40px 52px; overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute; top: -120px; right: -120px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle,rgba(255,0,71,0.1) 0%,transparent 65%);
+  pointer-events: none;
+}
+
+.hero-glow2 {
+  position: absolute; bottom: -80px; left: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle,rgba(255,0,71,0.05) 0%,transparent 65%);
+  pointer-events: none;
+}
+
+.hero-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--pink); margin-bottom: 20px;
+}
+
+.hero-label::before { content: ''; width: 28px; height: 2px; background: var(--pink); }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 7vw, 92px);
+  line-height: 0.92; letter-spacing: 2px;
+  color: var(--white); margin-bottom: 20px;
+}
+
+.hero-title em { font-style: normal; color: var(--pink); }
+
+.hero-desc {
+  font-size: 14.5px; line-height: 1.8; color: var(--muted);
+  max-width: 540px; margin-bottom: 44px; font-weight: 300;
+}
+
+.hero-stats { display: flex; gap: 0; flex-wrap: wrap; }
+
+.stat {
+  padding: 16px 28px; border: 1px solid var(--line);
+  margin-right: -1px; margin-bottom: -1px;
+  background: var(--surface);
+}
+
+.stat:first-child { border-radius: 8px 0 0 8px; }
+.stat:last-child { border-radius: 0 8px 8px 0; }
+
+.stat-n {
+  font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+  color: var(--pink); line-height: 1; margin-bottom: 3px;
+}
+
+.stat-l {
+  font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ─── INSIGHT BAR ─── */
+.insight-bar {
+  margin: 0 40px 40px;
+  background: linear-gradient(135deg, #0d0d0d 0%, #160008 100%);
+  border: 1px solid var(--pink-border);
+  border-left: 4px solid var(--pink);
+  border-radius: 10px; padding: 20px 26px;
+  display: flex; gap: 18px; align-items: flex-start;
+  box-shadow: 0 0 30px rgba(255,0,71,0.06);
+}
+
+.insight-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.insight-title {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 7px; font-weight: 700;
+}
+
+.insight-body { font-size: 13.5px; color: #aaa; line-height: 1.7; font-weight: 300; }
+.insight-body strong { color: var(--white); font-weight: 500; }
+
+/* ─── SECTION HEAD ─── */
+.section-head {
+  padding: 0 40px; margin-bottom: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+
+.section-head-text {
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  font-family: 'Bebas Neue', sans-serif; font-size: 12px;
+}
+
+.section-line { flex: 1; height: 1px; background: var(--line); }
+
+/* ─── GRID ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  padding: 0 40px 72px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  display: flex; flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+  box-shadow: 0 12px 40px rgba(255,0,71,0.18);
+}
+
+/* Card top section — rich dark red gradient */
+.card-top-bg {
+  background: var(--card-top);
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid #2a2a2a;
+  position: relative; overflow: hidden;
+}
+
+.card-top-bg::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(255,0,71,0.18) 0%, transparent 70%);
+}
+
+/* Big watermark number */
+.card-num-bg {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 68px;
+  color: rgba(255,0,71,0.1);
+  position: absolute; top: 6px; right: 16px;
+  line-height: 1; pointer-events: none;
+  user-select: none;
+}
+
+.card-badges {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px; font-weight: 700;
+}
+
+.badge-red   { background: rgba(255,0,71,0.16); color: var(--pink); border: 1px solid rgba(255,0,71,0.32); }
+.badge-gray  { background: rgba(255,255,255,0.06); color: #aaa; border: 1px solid #333; }
+.badge-green { background: rgba(0,200,100,0.12); color: #00c864; border: 1px solid rgba(0,200,100,0.25); }
+.badge-orange{ background: rgba(255,140,0,0.12); color: #ff8c00; border: 1px solid rgba(255,140,0,0.25); }
+
+.card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 21px; letter-spacing: 1px; line-height: 1.15;
+  color: var(--white); margin-bottom: 10px;
+}
+
+.card-hook {
+  font-size: 13px; color: var(--muted); font-style: italic;
+  line-height: 1.55; padding: 10px 13px;
+  border-left: 2px solid var(--pink);
+  background: rgba(255,0,71,0.06);
+  border-radius: 0 5px 5px 0;
+  font-family: 'DM Serif Display', serif;
+}
+
+/* Card body */
+.card-body { padding: 18px 22px; flex: 1; display: flex; flex-direction: column; }
+
+.card-source {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 11px; color: var(--muted);
+  padding: 7px 11px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+
+.source-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--pink); flex-shrink: 0;
+  animation: blink 1.8s ease infinite;
+}
+
+.card-meta {
+  display: flex; gap: 16px; margin-bottom: 12px;
+}
+
+.meta-pill {
+  font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.meta-pill::before { content: '●'; color: var(--pink); font-size: 7px; }
+
+.card-obj-label {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 5px; font-weight: 700;
+}
+
+.card-obj {
+  font-size: 12.5px; color: #888; line-height: 1.65;
+  font-weight: 300; margin-bottom: 18px; flex: 1;
+}
+
+/* THE BIG PINK BUTTON */
+.card-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--pink);
+  border: none; color: #fff;
+  padding: 13px 20px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; width: 100%;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.card-btn:hover { background: var(--pink-dark); transform: scale(1.02); }
+
+/* ─── MODAL ─── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88); z-index: 300;
+  align-items: center; justify-content: center;
+  padding: 24px 20px; overflow-y: auto;
+  backdrop-filter: blur(8px);
+}
+
+.overlay.open { display: flex; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.modal {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-top: 3px solid var(--pink);
+  border-radius: 14px;
+  width: 100%; max-width: 750px;
+  overflow: hidden;
+  animation: slideUp 0.22s ease;
+  flex-shrink: 0; margin: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(18px); opacity:0; }
+  to   { transform: translateY(0); opacity:1; }
+}
+
+.modal-header {
+  padding: 26px 30px 20px;
+  border-bottom: 1px solid #222;
+  background: linear-gradient(135deg, #111 0%, #160009 100%);
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 14px;
+}
+
+.modal-header-left { flex: 1; }
+.modal-kicker {
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--pink); margin-bottom: 5px;
+}
+
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 1px; line-height: 1.1;
+  color: var(--white);
+}
+
+.modal-source {
+  font-size: 11px; color: var(--muted); margin-top: 8px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+.source-live {
+  background: rgba(255,0,71,0.1);
+  border: 1px solid rgba(255,0,71,0.2);
+  color: var(--pink); font-size: 9px; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 100px; text-transform: uppercase;
+}
+
+.close-btn {
+  background: #1e1e1e; border: 1px solid #333; color: #888;
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s;
+}
+
+.close-btn:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+.modal-body { padding: 26px 30px 30px; }
+
+/* Modal sections */
+.m-section { margin-bottom: 22px; }
+
+.m-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.m-label::after { content: ''; flex: 1; height: 1px; background: #222; }
+
+.m-timing {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #1a1a1a; border: 1px solid #282828; color: #666;
+  font-size: 10px; padding: 3px 10px; border-radius: 100px;
+  letter-spacing: 1px; margin-bottom: 10px;
+}
+
+.m-block {
+  background: #0d0d0d; border: 1px solid #222;
+  border-radius: 8px; padding: 15px 18px;
+  font-size: 14px; line-height: 1.85;
+  color: #ccc; font-weight: 300;
+}
+
+.m-block.hook {
+  background: rgba(255,0,71,0.07);
+  border-color: rgba(255,0,71,0.25);
+  color: var(--white);
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px; font-weight: 400;
+}
+
+.m-block.cta {
+  background: rgba(0,200,100,0.05);
+  border-color: rgba(0,200,100,0.18);
+  color: #a0efca;
+}
+
+.m-visual {
+  margin-top: 8px; padding: 9px 14px;
+  background: #0c0c0c; border: 1px solid #1e1e1e;
+  border-left: 2px solid #3a3a3a;
+  border-radius: 0 6px 6px 0;
+  font-size: 11.5px; color: #555; font-style: italic; line-height: 1.6;
+}
+
+.m-insight {
+  background: rgba(255,0,71,0.05);
+  border: 1px solid rgba(255,0,71,0.18);
+  border-left: 3px solid var(--pink);
+  border-radius: 8px; padding: 14px 18px; margin-bottom: 22px;
+}
+
+.m-insight-title {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 7px; font-weight: 700;
+}
+
+.m-insight-body {
+  font-size: 13px; color: #999; line-height: 1.7; font-weight: 300;
+}
+
+.m-insight-body strong { color: #ddd; font-weight: 500; }
+
+/* refs */
+.refs { margin-top: 20px; padding-top: 18px; border-top: 1px solid #1e1e1e; }
+.refs-title {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted2); margin-bottom: 10px;
+}
+
+.ref-link {
+  display: flex; align-items: center; gap: 12px;
+  background: #0a0a0a; border: 1px solid #1e1e1e;
+  border-radius: 8px; padding: 11px 14px; margin-bottom: 7px;
+  text-decoration: none; color: var(--text); font-size: 12.5px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ref-link:hover { border-color: var(--pink-border); background: var(--pink-dim); }
+.ref-ico {
+  width: 28px; height: 28px; background: var(--pink);
+  border-radius: 6px; display:flex; align-items:center;
+  justify-content:center; font-size:12px; flex-shrink:0;
+}
+
+.ref-info { flex: 1; }
+.ref-name { font-weight: 500; font-size: 12px; color: var(--white); }
+.ref-desc { font-size: 11px; color: #555; margin-top: 2px; }
+.ref-arrow { color: var(--pink); font-size: 12px; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 40px;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px; letter-spacing: 4px; color: var(--pink);
+}
+
+.footer-info { font-size: 11px; color: #3a3a3a; letter-spacing: 1px; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+
+@media(max-width:640px){
+  header { padding: 0 18px; }
+  .hero { padding: 36px 18px 26px; }
+  .insight-bar { margin: 0 18px 28px; padding: 16px 18px; }
+  .section-head { padding: 0 18px; }
+  .grid { grid-template-columns: 1fr; padding: 0 18px 44px; }
+  footer { padding: 20px 18px; flex-direction: column; align-items: flex-start; }
+  .modal-header, .modal-body { padding: 20px 18px; }
+  .hero-stats { flex-direction: column; }
+  .stat { border-radius: 0 !important; }
+  .stat:first-child { border-radius: 8px 8px 0 0 !important; }
+  .stat:last-child { border-radius: 0 0 8px 8px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <span class="logo-text">Isabelle Cavalcante</span>
+    <div class="logo-sep"></div>
+    <span class="logo-sub">Nutricionista</span>
+  </div>
+  <div class="header-right">
+    <span class="chip chip-live">03 Abr 2026</span>
+    <span class="chip">7 Roteiros</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-label">Estratégia de Conteúdo · Reels & TikTok</div>
+  <h1 class="hero-title">CONTEÚDO QUE<br><em>CONECTA</em><br>DE VERDADE</h1>
+  <p class="hero-desc">Roteiros humanizados baseados no estilo dos maiores perfis de nutrição do TikTok. Conteúdo que faz a pessoa sentir que você está dentro da cabeça dela — não que você está palestrando.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Roteiros</div></div>
+    <div class="stat"><div class="stat-n">60s</div><div class="stat-l">Máx vídeo</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">Tipos CTA</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Humanizado</div></div>
+  </div>
+</section>
+
+<!-- INSIGHT BAR -->
+<div class="insight-bar">
+  <div class="insight-icon">💡</div>
+  <div>
+    <div class="insight-title">A Diferença que muda tudo</div>
+    <div class="insight-body">
+      Conteúdo que conecta <strong>não é o que informa</strong> — é o que faz a pessoa sentir que você está dentro da cabeça dela.
+      A @isabellalacerda_nutri chegou a <strong>1,7M seguidores e 50,6M likes</strong> porque ela não explica nutrição. Ela fala com a pessoa real, que tem culpa de comer pizza, que acredita que precisa de cardio todo dia, que acha que fruta engorda.
+      <strong>Cada roteiro aqui segue esse mesmo princípio:</strong> a pessoa se reconhece primeiro. Aprende segundo.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION LABEL -->
+<div class="section-head">
+  <span class="section-head-text">Clique em um card para abrir o roteiro completo</span>
+  <div class="section-line"></div>
+</div>
+
+<!-- GRID -->
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <div>
+          <div class="modal-kicker" id="m-kicker"></div>
+          <div class="modal-title" id="m-title"></div>
+          <div class="modal-source" id="m-source"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Isabelle Cavalcante</div>
+  <div class="footer-info">CRN-6-45280 · Nutricionista Clínica Funcional & Esportiva · Maceió, AL · 03/04/2026</div>
+</footer>
+
+<script>
+const temas = [
+  {
+    id: 1,
+    num: "01",
+    titulo: "Você não precisa de tudo isso pra emagrecer",
+    formato: "React a crenças · Câmera close pensativa",
+    source: "🎬 Baseado no vídeo viral da @isabellalacerda_nutri · 413K likes",
+    badges: [
+      { l: "🔥 Alta conversão", c: "badge-red" },
+      { l: "Reação + Acolhimento", c: "badge-gray" },
+      { l: "CTA: Captação", c: "badge-green" }
+    ],
+    hook: '"Preciso tomar Mounjaro pra perder 10kg, mas também preciso treinar os 7 dias da semana..."',
+    obj: "Fazer a pessoa se reconhecer em cada frase e sentir alívio. Dissolve culpa, gera identificação em massa e abre a consultoria de forma natural.",
+    insight: "A Isabella Lacerda virou referência com exatamente esse formato. A pessoa ouve a lista de crenças que ela mesma tem, se reconhece, e sente que finalmente alguém entende. O alívio emocional que esse vídeo gera é o que leva ao DM.",
+    duracao: "45s",
+    cta_tipo: "captação",
+    roteiro: {
+      take1: {
+        titulo: "TAKE 1 — Abertura (câmera close, expressão pensativa)",
+        descricao: "A Isa aparece na câmera, olhar pensativo, enquanto uma voz de fundo — pode ser a voz dela mesma editada ou texto na tela — vai listando as crenças uma a uma, como se fossem pensamentos que a pessoa carrega:",
+        vozes: [
+          "Preciso tomar Mounjaro para perder 10kg",
+          "Mas antes preciso treinar os 7 dias da semana",
+          "Também preciso cortar o pão completamente",
+          "Preciso comer só salada no jantar",
+          "Preciso fazer a dieta do ovo",
+          "Preciso tomar remédio pra controlar a fome",
+          "Preciso cortar fruta porque tem açúcar",
+          "Não posso comer depois das 18h",
+          "Preciso me privar pra merecer o resultado"
+        ],
+        visual: "Câmera bem close no rosto da Isa. Olhar pensativo, quase preocupado, enquanto ouve. Sem texto excessivo na tela — deixar o silêncio e a expressão dela falarem. Ao final da lista, ela respira fundo e olha direto para a câmera."
+      },
+      hook: {
+        titulo: "ROTEIRO — Entra direto após a lista (sem corte, fluido)",
+        texto: "Eu entendo de onde vem cada uma dessas crenças. A internet te bombardeia com isso todo dia. A dieta do vizinho, o post da influencer, o grupo do WhatsApp que manda receita de chá pra emagrecer.\n\nMas viver com medo de fruta... com culpa de pão... se privando de uma refeição livre com a família no domingo — isso não é saúde.\n\nIsso é sofrimento disfarçado de disciplina.\n\nVocê não precisa de tudo isso. Você precisa de uma alimentação que cabe na sua vida real — não na vida de outra pessoa.",
+        visual: "Tom calmo, direto, sem ironia. Não é sarcasmo — é acolhimento genuíno. Câmera parada, sem efeitos. A força está na fala."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Se você se reconheceu em alguma dessas frases — me manda uma mensagem. Tem vaga pra você aqui. Atendo online pra todo o Brasil e presencial em Maceió. 💙",
+        visual: "Tom suave, sem urgência. 'Me manda uma mensagem' é mais acolhedor do que 'clica no link'. Terminar com um sorriso leve."
+      }
+    },
+    refs: [
+      { nome: "@isabellalacerda_nutri · 413K likes", desc: "Formato de referência direto — reação a crenças da internet", url: "https://www.tiktok.com/@isabellalacerda_nutri", ico: "🎬" },
+      { nome: "TikTok #emagrecimento · Trend ativa", desc: "Hashtag com centenas de milhões de posts — público qualificado", url: "https://www.tiktok.com/search?q=emagrecimento+nutricionista", ico: "#" }
+    ]
+  },
+  {
+    id: 2,
+    num: "02",
+    titulo: "Se eu te desse o corpo que você sonha hoje, você conseguiria segurar?",
+    formato: "Monólogo reflexivo · Câmera parada · Sem edição pesada",
+    source: "💭 Formato filosófico que desarma o scroll — reposiciona o produto",
+    badges: [
+      { l: "💎 Alta retenção", c: "badge-red" },
+      { l: "Monólogo íntimo", c: "badge-gray" },
+      { l: "CTA: Captação", c: "badge-green" }
+    ],
+    hook: '"Se eu te desse o corpo que você sonha — hoje, agora — você conseguiria segurar ele?"',
+    obj: "Pergunta que para o scroll instantaneamente. Reposiciona a consultoria de 'emagrecer' para 'manter o resultado' — uma proposta de valor muito mais poderosa e difícil de questionar.",
+    insight: "Esse formato funciona porque a resposta honesta da maioria é 'não'. E quando a pessoa admite isso internamente, ela já está aberta para ouvir a solução. É o roteiro de maior conversão silenciosa — quem assiste até o fim quase sempre manda mensagem.",
+    duracao: "55s",
+    cta_tipo: "captação",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–4s) — Câmera close, pausa de 1 segundo antes de falar",
+        texto: "Deixa eu te fazer uma pergunta que vai ser um pouco difícil de responder.",
+        visual: "Câmera próxima, expressão séria mas gentil. Pausa real de 2 segundos antes de continuar. Sem música. Sem texto na tela."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "Se eu te desse o corpo que você sonha — hoje, agora — você conseguiria segurar ele?\n\n[pausa]\n\nSem saber como se alimentar. Sem entender os seus próprios hábitos. Sem saber o que te leva a comer por ansiedade às 22h. Sem um acompanhamento que te guia quando a vida complica.\n\nVocê conseguiria segurar?\n\nEu pergunto isso porque muita gente chega pra mim com o foco no número da balança. E eu entendo — esse número representa muito. Representa saúde, autoestima, como você se sente numa reunião de família, como você se olha no espelho.\n\nMas o que ninguém fala é que o corpo que você conquista sem educação alimentar real... ele volta. Ele sempre volta.\n\nEmagrecer é a parte que mais parece difícil. Mas manter é o que de fato exige processo. E processo é o que eu ensino aqui.",
+        visual: "Tom pausado, sem pressa. Cada pergunta tem um segundo de silêncio antes da resposta. Câmera fixa. A força está na verdade que ela está dizendo."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Se você quer um resultado que fica — não só um número que aparece e some — me chama. Atendo online no Brasil todo e presencial em Maceió.",
+        visual: "Finalizar com um sorriso genuíno. Sem urgência, sem pressão. Confiança tranquila."
+      }
+    },
+    refs: [
+      { nome: "Referência direta · Instagram Reel", desc: "Vídeo de referência que inspirou o formato deste roteiro", url: "https://www.instagram.com/reels/DQDQL0ZjTmy/", ico: "🎬" }
+    ]
+  },
+  {
+    id: 3,
+    num: "03",
+    titulo: "Comer fruta atrapalha o emagrecimento?",
+    formato: "Resposta direta + desmistificação · Legenda estratégica",
+    source: "📸 Baseado no post do Instagram da @isabellelcavalcante que gerou salvamentos em massa",
+    badges: [
+      { l: "📈 Muito salvo", c: "badge-red" },
+      { l: "Desmistificação", c: "badge-gray" },
+      { l: "CTA: Engajamento", c: "badge-orange" }
+    ],
+    hook: '"Não. A fruta não atrapalha o seu emagrecimento. Mas tem uma parte dessa história que ninguém te conta."',
+    obj: "Tema de altíssima busca orgânica. Gera salvamentos em massa porque a pessoa quer guardar a informação. Alto potencial de compartilhamento entre amigas. Audiência muito qualificada.",
+    insight: "A legenda original do post da Isabelle resume perfeitamente: 'Não é a fruta que atrapalha. É o excesso.' Essa frase é o roteiro inteiro. O vídeo só precisa desenvolver isso com exemplos práticos e sem julgamento.",
+    duracao: "50s",
+    cta_tipo: "engajamento",
+    legenda: "Comer fruta atrapalha o emagrecimento?\nFruta é saudável, ajuda na dieta, mas não é 'liberada' sem limite.\nO problema é quando a pessoa começa a consumir sem controle achando que, por ser natural, não interfere no resultado. Aí as quantidades sobem e o processo começa a travar.\nNão é a fruta que atrapalha. É o excesso.",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–3s)",
+        texto: "Não. A fruta não atrapalha o seu emagrecimento. Mas tem uma parte dessa história que ninguém te conta — e que pode estar travando o seu resultado.",
+        visual: "Responde a pergunta já no primeiro segundo — isso retém quem queria pular. Tom calmo e direto."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "Fruta tem fibra, vitamina, antioxidante. Ela é aliada. A ciência não tem dúvida sobre isso.\n\nO problema acontece quando a pessoa descobre que 'fruta é saudável' e começa a comer uma tigela de manga com banana no lanche, suco de laranja no café da manhã, mais fruta de sobremesa no almoço — achando que, por ser natural, é neutro.\n\nNatural não significa sem caloria. Natural não significa sem limite.\n\nUma manga tem em torno de 100 calorias. Uma tigela grande de fruta picada pode ter 300, 400 calorias — sem nenhum grama de proteína pra dar saciedade real.\n\nNão é a fruta que atrapalha. É o excesso. E o excesso acontece quando você não tem orientação sobre quantidade, sobre combinação, sobre o que faz sentido pro seu objetivo específico.",
+        visual: "Falar de forma natural, sem lista visual na tela. A ideia é simples — a execução também deve ser."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Salva esse vídeo 💾 E me conta nos comentários: você costuma comer muita fruta achando que é liberado? 👇",
+        visual: "CTA de engajamento — a pergunta nos comentários gera uma enxurrada de respostas que o algoritmo ama."
+      }
+    },
+    refs: [
+      { nome: "@isabellelcavalcante · Reel Instagram", desc: "Vídeo original de referência — legenda e formato que inspirou este roteiro", url: "https://www.instagram.com/reels/DWjbh7SjZN_/", ico: "📸" },
+      { nome: "TikTok #frutaengorda · Alta busca", desc: "Uma das dúvidas mais buscadas sobre nutrição — alcance orgânico garantido", url: "https://www.tiktok.com/search?q=fruta+engorda+nutricionista", ico: "🎬" }
+    ]
+  },
+  {
+    id: 4,
+    num: "04",
+    titulo: "Dieta da selva: eu precisava falar sobre isso",
+    formato: "React + posicionamento de autoridade · Tom de quem não aguenta mais",
+    source: "🌿 Trend recorrente no TikTok · Dietas com nomes virais = oportunidade de alcance",
+    badges: [
+      { l: "🌿 Trend viral", c: "badge-red" },
+      { l: "Reação + Verdade", c: "badge-gray" },
+      { l: "CTA: Engajamento", c: "badge-orange" }
+    ],
+    hook: '"Gente. A dieta da selva. Eu precisava comentar isso porque não aguento mais ver pessoas sofrendo com esse tipo de coisa."',
+    obj: "Surfa no nome viral de uma dieta para gerar alcance, mas reposiciona o discurso para a dor real do público: já tentei de tudo e nada funciona. Gera identificação e ativa a necessidade de acompanhamento.",
+    insight: "Toda dieta com nome chamativo é uma oportunidade de conteúdo. O algoritmo já está distribuindo esse nome — a Isa entra na conversa com autoridade, sem precisar pagar por alcance. O segredo é não ridicularizar quem acredita, mas sim explicar por que esse ciclo nunca para.",
+    duracao: "55s",
+    cta_tipo: "engajamento",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–3s) — Energia alta, expressão de quem chegou com um recado",
+        texto: "Gente. A dieta da selva. Eu precisava comentar isso porque não aguento mais ver pessoas sofrendo com esse tipo de coisa.",
+        visual: "Energia maior que o normal. Pode entrar com o nome da dieta já na tela. Tom direto, mas sem ser agressivo."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "Toda semana aparece uma dieta com nome chamativo que promete resultado em 7 dias. E eu entendo o apelo — quando você tá há meses tentando e não vendo resultado, qualquer coisa que pareça diferente, qualquer coisa que pareça 'o segredo que eu não sabia', você tenta.\n\nNão é fraqueza. É desespero. E o mercado se aproveita disso.\n\nMas aqui está o que todas essas dietas têm em comum: elas são restritivas, são temporárias, e elas não te ensinam nada.\n\nNão ensinam como comer fora de casa. Não ensinam o que fazer quando a ansiedade bate. Não ensinam como manter o resultado depois que a 'dieta' acaba.\n\nE sabe o que acontece depois? Você para. Você recupera o peso. E ainda carrega a culpa de ter 'fraquejado'.\n\nNão foi fraqueza. Foi uma dieta que nunca foi feita pra durar.",
+        visual: "No meio do desenvolvimento, dar uma pausa antes da frase 'não foi fraqueza' — esse é o momento emocional do vídeo."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Me segue — aqui tem nutrição que cabe na vida real. Sem dieta da selva, sem sofrimento, sem ciclo de frustração. 🌱\n\nE comenta: qual dieta maluca você já tentou? 👇",
+        visual: "Tom leve ao final. Sorriso. A pergunta nos comentários vai gerar muita interação."
+      }
+    },
+    refs: [
+      { nome: "Referência direta · Instagram Reel", desc: "Vídeo de referência que inspirou o formato e abordagem deste roteiro", url: "https://www.instagram.com/reels/DSvPqTnAEWE/", ico: "🌿" },
+      { nome: "Padrão 'react a modinha' · Alta performance", desc: "Formato mais usado pelos maiores nutris do TikTok para crescimento rápido", url: "https://www.tiktok.com/search?q=nutricionista+dieta+modinha", ico: "🎬" }
+    ]
+  },
+  {
+    id: 5,
+    num: "05",
+    titulo: "Mounjaro e nutrição: o que ninguém te conta",
+    formato: "Educativo humanizado · Falando com quem usa ou quer usar",
+    source: "💊 Tema explosivo em 2026 · #mounjaro e #ozempic com milhões de buscas ativas",
+    badges: [
+      { l: "💊 Explodindo agora", c: "badge-red" },
+      { l: "Humanizado + Técnico", c: "badge-gray" },
+      { l: "CTA: Captação", c: "badge-green" }
+    ],
+    hook: '"Se você usa Mounjaro ou está pensando em usar — esse vídeo é pra você. Não pra te julgar. Pra te ajudar de verdade."',
+    obj: "Captar pacientes que usam GLP-1 sem acompanhamento nutricional — um público enorme e que desesperadamente precisa de orientação. A abordagem sem julgamento é o diferencial que gera DMs.",
+    insight: "A maioria dos vídeos sobre Mounjaro é técnica fria ou apelativa. A Isa pode ser a nutri que fala COM a pessoa, não SOBRE o medicamento. Quem usa Mounjaro sem acompanhamento geralmente sente culpa e confusão — esse vídeo dissolve isso e apresenta uma solução.",
+    duracao: "58s",
+    cta_tipo: "captação",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–4s)",
+        texto: "Se você usa Mounjaro ou está pensando em usar — esse vídeo é pra você. Não pra te julgar. Pra te ajudar de verdade.",
+        visual: "Tom calmo, acolhedor. Câmera próxima. Estabelecer desde o início que não é crítica."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "O Mounjaro reduz o apetite de um jeito muito real. Muita gente chega pra mim dizendo que mal consegue comer — e isso assusta. Mas aqui está o que é fundamental entender:\n\nO remédio faz a parte dele. A sua alimentação precisa fazer a parte dela.\n\nPorque quando o apetite some, o risco é você comer muito pouco — e aí você perde músculo junto com gordura, fica sem energia, e quando parar o remédio, o corpo recupera o peso porque você não aprendeu a comer de forma diferente.\n\nMounjaro não é solução sozinho. É uma ferramenta. E ferramenta sem técnica não constrói nada.\n\nO que eu vejo funcionar de verdade: usar o remédio COM acompanhamento nutricional, entendendo o que colocar no prato nessas pequenas porções que você consegue comer agora. Proteína em primeiro lugar. Fibra. Hidratação. Sem susto. Sem sofrimento.",
+        visual: "Metade do vídeo técnica, metade acolhimento. A virada é na frase 'ferramenta sem técnica não constrói nada'."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Você usa Mounjaro ou está começando? Me chama — tenho experiência com pacientes nesse processo e vou te ajudar a fazer isso do jeito certo, com segurança. Link na bio. 💙",
+        visual: "Tom empático. 'Com segurança' é a palavra que quem usa esse remédio mais quer ouvir."
+      }
+    },
+    refs: [
+      { nome: "TikTok #mounjaro · Milhões de buscas", desc: "Um dos temas mais buscados em nutrição e saúde em 2026", url: "https://www.tiktok.com/search?q=mounjaro+nutricionista", ico: "💊" },
+      { nome: "@nutrilucasstein · 18K likes no tema", desc: "Referência de performance — mesmo tema, abordagem diferente da Isa", url: "https://www.tiktok.com/@nutrilucasstein", ico: "🎬" }
+    ]
+  },
+  {
+    id: 6,
+    num: "06",
+    titulo: "Você destrói tudo na semana antes de menstruar e acha que é falta de força de vontade",
+    formato: "Monólogo íntimo · Câmera close · Tom de conversa real entre amigas",
+    source: "🩸 64% das brasileiras relatam comer por ansiedade na fase pré-menstrual · Tema exclusivo para mulheres",
+    badges: [
+      { l: "🩸 Identificação total", c: "badge-red" },
+      { l: "Emocional + Ciência", c: "badge-gray" },
+      { l: "CTA: Captação", c: "badge-green" }
+    ],
+    hook: '"Deixa eu te contar uma coisa que ninguém fala sobre a semana antes de menstruar."',
+    obj: "Alivia uma culpa que praticamente toda mulher carrega. Esse é o tipo de conteúdo que ela manda para a amiga com 'isso sou eu demais'. Alto compartilhamento, alto salvamento, alto engajamento nos comentários.",
+    insight: "Não é sobre TPM — é sobre culpa. A mulher passa o mês 'se controlando' e nos 5 dias antes de menstruar 'perde tudo'. E carrega isso como fraqueza. Esse vídeo tira esse peso de forma científica e acolhedora — e apresenta uma estratégia real no lugar da culpa.",
+    duracao: "60s",
+    cta_tipo: "captação",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–3s) — Câmera close, expressão de quem vai contar um segredo",
+        texto: "Deixa eu te contar uma coisa que ninguém fala sobre a semana antes de menstruar.",
+        visual: "Tom íntimo, quase em segredo. Câmera bem próxima. Sem texto na tela. Deixar a expressão e a voz fazerem o trabalho."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "Você passou o mês inteiro se cuidando. Comeu bem, foi treinar, se esforçou de verdade. E aí chegam aqueles 3, 4, 5 dias antes da menstruação... e você arrasa tudo.\n\nBate uma fome que não é fome. Uma vontade de doce que não vai embora. Você come, sente culpa, come mais, sente mais culpa. E no final ainda se pergunta: por que eu não tenho força de vontade?\n\n[pausa]\n\nNão é falta de força de vontade. É hormônio.\n\nNa fase pré-menstrual, seus níveis de serotonina — o hormônio do bem-estar — despencam. E o seu cérebro, de forma instintiva, começa a buscar o que faz a serotonina subir rápido: carboidrato simples, doce, comida gostosa. Não é fraqueza. É fisiologia.\n\nO problema não é você ceder. O problema é que quando você passa o mês todo se privando demais, quando os hormônios mudam, você não tem nenhuma estratégia pra lidar. Aí vira tudo ou nada.",
+        visual: "A pausa antes de 'não é falta de força de vontade' é o momento mais importante do vídeo. Deixar o silêncio agir."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Se você se reconheceu aqui — me manda uma mensagem. Você não tá sozinha nisso, e tem saída. Eu trabalho exatamente com isso na consultoria. 💙",
+        visual: "Tom suave e acolhedor. Sem urgência. O 'você não tá sozinha' é o abraço que esse público precisa receber."
+      }
+    },
+    refs: [
+      { nome: "Pesquisa Cemicamp/Unicamp · TPM e compulsão", desc: "Maioria das mulheres sente aumento de fome por doces na fase pré-menstrual", url: "https://www.valesaude.com.br/saude-v/vontade-de-comer-doce-na-tpm-saiba-por-que-isso-acontece/", ico: "🔬" },
+      { nome: "64% brasileiros comem por ansiedade · Estudo Ipec", desc: "Dado que contextualiza o comer emocional como experiência universal", url: "https://blog.nutricionista.digital/por-que-as-emocoes-sabotam-sua-dieta/", ico: "📊" }
+    ]
+  },
+  {
+    id: 7,
+    num: "07",
+    titulo: "Internação por trend do TikTok: precisamos falar",
+    formato: "React a fato real · Autoridade + fato recente · Câmera close",
+    source: "🚨 Medscape 11/03/2026 · Pacientes internados por seguirem tendências intestinais do TikTok",
+    badges: [
+      { l: "🚨 Fato Real Recente", c: "badge-red" },
+      { l: "Autoridade · React", c: "badge-gray" },
+      { l: "CTA: Engajamento", c: "badge-orange" }
+    ],
+    hook: '"Uma pessoa foi parar no hospital por seguir um vídeo do TikTok sobre saúde intestinal. Esse mês. Eu preciso falar sobre isso."',
+    obj: "Aproveita um fato real de março/2026 para se posicionar como a voz da razão no caos de informação. Serve para homem e mulher. Gera engajamento e compartilhamento em massa por ser assunto quente e urgente.",
+    insight: "Em 11/03/2026, o Medscape publicou alerta com médica da American Gastroenterological Association: pacientes internados por lavagem intestinal caseira aprendida no TikTok. Esse fato cria a janela perfeita para a Isa entrar como referência científica — no exato momento em que o público está assustado e procurando alguém confiável.",
+    duracao: "60s",
+    cta_tipo: "engajamento",
+    roteiro: {
+      hook: {
+        titulo: "HOOK (0–4s) — Tom grave e empático. Câmera muito próxima.",
+        texto: "Uma pessoa foi parar no pronto-socorro depois de seguir um vídeo do TikTok sobre saúde intestinal. Esse mês. Eu preciso falar sobre isso.",
+        visual: "Texto na tela: 'ISSO ACONTECEU ESSE MÊS'. Pausa de 2 segundos antes de continuar. Câmera muito próxima. Tom sério mas sem sensacionalismo."
+      },
+      dev: {
+        titulo: "DESENVOLVIMENTO",
+        texto: "O Medscape — um dos maiores portais médicos do mundo — publicou em março desse ano um alerta: influenciadores digitais estão causando danos reais à saúde intestinal. Um dos casos foi de uma pessoa que fez lavagem intestinal caseira com base num tutorial do TikTok e foi parar no pronto-socorro.\n\nO TikTok tem conteúdo maravilhoso. E tem conteúdo perigoso. O problema é que o algoritmo não distingue os dois. Um vídeo com 10 milhões de views não é sinônimo de informação correta — é sinônimo de que o gancho foi bom.\n\nE quando o assunto é saúde intestinal, a desinformação parece inofensiva. 'É natural, não pode fazer mal.' Pode. Faz.\n\nO que a ciência realmente diz: seu intestino tem um sistema próprio de defesa. Ele não precisa de detox, de lavagem, de suco de beterraba em jejum, de produto milagroso. Ele precisa de fibras, água, sono, movimento e uma alimentação diversificada. Isso é mais simples — e muito mais poderoso — do que qualquer trend.",
+        visual: "No trecho sobre o que o intestino precisa — falar de forma leve e direta, sem tom alarmista. Terminar com clareza, não com medo."
+      },
+      cta: {
+        titulo: "CTA",
+        texto: "Me segue — aqui tem conteúdo baseado em ciência, sem modinha e sem risco.\nE comenta: você já caiu em alguma trend de saúde que depois descobriu que era problemática? 👇",
+        visual: "Tom confiante e acolhedor. A pergunta nos comentários vai gerar uma enxurrada de relatos — engajamento orgânico altíssimo."
+      }
+    },
+    refs: [
+      { nome: "Medscape · 11/03/2026 · Alerta oficial", desc: "Internações por desinformação intestinal no TikTok — publicado em março de 2026", url: "https://portugues.medscape.com/viewarticle/impacto-influenciadores-digitais-dissemina%C3%A7%C3%A3o-2026a10007fw", ico: "🚨" },
+      { nome: "TikTok #saudeintestinal · Em crescimento", desc: "Trend crescendo no Brasil — ideal para entrar como referência antes de saturar", url: "https://www.tiktok.com/search?q=saude+intestinal+nutricionista", ico: "🎬" }
+    ]
+  }
+];
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = temas.map(t => `
+    <div class="card" onclick="openModal(${t.id})">
+      <div class="card-top-bg">
+        <div class="card-num-bg">${t.num}</div>
+        <div class="card-badges">
+          ${t.badges.map(b => `<span class="badge ${b.c}">${b.l}</span>`).join('')}
+        </div>
+        <div class="card-title">${t.titulo}</div>
+        <div class="card-hook">${t.hook}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-source"><div class="source-dot"></div>${t.source}</div>
+        <div class="card-meta">
+          <span class="meta-pill">${t.duracao}</span>
+          <span class="meta-pill">${t.cta_tipo === 'captação' ? 'CTA: Captação' : 'CTA: Engajamento'}</span>
+        </div>
+        <div class="card-obj-label">Objetivo</div>
+        <div class="card-obj">${t.obj}</div>
+        <button class="card-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 12h6M9 16h6M9 8h6M5 3h14a2 2 0 012 2v16a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/>
+          </svg>
+          VER ROTEIRO COMPLETO
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildModalBody(t) {
+  const r = t.roteiro;
+  let html = '';
+
+  // Insight
+  html += `
+    <div class="m-insight">
+      <div class="m-insight-title">💡 Por que esse tema conecta</div>
+      <div class="m-insight-body">${t.insight.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    </div>`;
+
+  // Legenda (tema 3)
+  if (t.legenda) {
+    html += `
+      <div class="m-section">
+        <div class="m-label">Legenda do Post</div>
+        <div class="m-block" style="border-color:rgba(255,140,0,0.2);background:rgba(255,140,0,0.04);color:#ccc;">
+          ${t.legenda.replace(/\n/g,'<br>')}
+        </div>
+      </div>`;
+  }
+
+  // Take especial (tema 1)
+  if (r.take1) {
+    html += `
+      <div class="m-section">
+        <div class="m-label">${r.take1.titulo}</div>
+        <div class="m-timing">⏱ Câmera close — expressão pensativa enquanto a lista toca</div>
+        <div class="m-block hook">
+          ${r.take1.descricao}<br><br>
+          <em style="color:#888;">As frases que passam em voz de fundo / texto na tela:</em><br><br>
+          ${r.take1.vozes.map((v,i)=>`<span style="color:var(--pink);opacity:${1-(i*0.06)}">→</span> "${v}"${i<r.take1.vozes.length-1?'<br>':''}`).join('')}
+        </div>
+        <div class="m-visual">🎥 ${r.take1.visual}</div>
+      </div>`;
+  }
+
+  // Hook
+  if (r.hook) {
+    html += `
+      <div class="m-section">
+        <div class="m-label">${r.hook.titulo || 'Hook de Abertura'}</div>
+        <div class="m-timing">⏱ Primeiros segundos — quem fica ou rola o feed</div>
+        <div class="m-block hook">${r.hook.texto.replace(/\n/g,'<br>')}</div>
+        ${r.hook.visual ? `<div class="m-visual">🎥 ${r.hook.visual}</div>` : ''}
+      </div>`;
+  }
+
+  // Dev (tema 1 usa hook como dev, outros usam dev)
+  const dev = r.dev || (r.take1 ? null : null);
+  if (dev) {
+    html += `
+      <div class="m-section">
+        <div class="m-label">${dev.titulo || 'Desenvolvimento'}</div>
+        <div class="m-timing">⏱ Conteúdo principal — educar, emocionar, conectar</div>
+        <div class="m-block">${dev.texto.replace(/\n/g,'<br>')}</div>
+        ${dev.visual ? `<div class="m-visual">🎥 ${dev.visual}</div>` : ''}
+      </div>`;
+  }
+
+  // Roteiro do take1 (tema 1 tem roteiro direto no hook depois da lista)
+  if (r.hook && r.hook.titulo && r.hook.titulo.includes('ROTEIRO')) {
+    // already rendered
+  } else if (!r.dev && r.hook && t.id !== 3) {
+    // handled
+  }
+
+  // CTA
+  if (r.cta) {
+    const ctaColor = t.cta_tipo === 'engajamento' ? '#ff8c00' : '#00c864';
+    const ctaLabel = t.cta_tipo === 'engajamento' ? '💬 CTA de Engajamento — salvar, comentar, seguir' : '🎯 CTA de Captação — converter seguidor em paciente';
+    html += `
+      <div class="m-section">
+        <div class="m-label">Call to Action</div>
+        <div class="m-timing">⏱ ${ctaLabel}</div>
+        <div class="m-block cta">${r.cta.texto.replace(/\n/g,'<br>')}</div>
+        ${r.cta.visual ? `<div class="m-visual">🎥 ${r.cta.visual}</div>` : ''}
+      </div>`;
+  }
+
+  // Refs
+  if (t.refs && t.refs.length) {
+    html += `<div class="refs"><div class="refs-title">Referências & Fontes</div>`;
+    t.refs.forEach(ref => {
+      html += `
+        <a href="${ref.url}" target="_blank" rel="noopener" class="ref-link">
+          <div class="ref-ico">${ref.ico}</div>
+          <div class="ref-info">
+            <div class="ref-name">${ref.nome}</div>
+            <div class="ref-desc">${ref.desc}</div>
+          </div>
+          <div class="ref-arrow">↗</div>
+        </a>`;
+    });
+    html += `</div>`;
+  }
+
+  return html;
+}
+
+function openModal(id) {
+  const t = temas.find(x => x.id === id);
+  if (!t) return;
+
+  document.getElementById('m-kicker').textContent = `Roteiro ${t.num} · ${t.duracao} · ${t.formato}`;
+  document.getElementById('m-title').textContent = t.titulo;
+  document.getElementById('m-source').innerHTML = `<span class="source-live">Ao Vivo</span> ${t.source}`;
+
+  // Build modal body properly for each tema
+  let body = '';
+
+  // Insight box always first
+  body += `<div class="m-insight"><div class="m-insight-title">💡 Por que esse tema conecta</div><div class="m-insight-body">${t.insight}</div></div>`;
+
+  const r = t.roteiro;
+
+  if (t.id === 1) {
+    // Tema 1: take especial + roteiro
+    body += `<div class="m-section">
+      <div class="m-label">Take 1 — Câmera close enquanto a lista toca</div>
+      <div class="m-timing">⏱ A Isa aparece pensativa — a lista passa como voz de fundo ou texto na tela</div>
+      <div class="m-block hook">
+        ${r.take1.descricao}<br><br>
+        <em style="color:#666;font-size:12px;">Frases que vão passando uma a uma:</em><br><br>
+        ${r.take1.vozes.map(v => `<span style="color:var(--pink)">→</span> "${v}"<br>`).join('')}
+      </div>
+      <div class="m-visual">🎥 ${r.take1.visual}</div>
+    </div>`;
+
+    body += `<div class="m-section">
+      <div class="m-label">Roteiro — entra direto após a lista, sem corte</div>
+      <div class="m-timing">⏱ Tom de acolhimento genuíno — não é sarcasmo, é empatia</div>
+      <div class="m-block">${r.hook.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.hook.visual}</div>
+    </div>`;
+
+    body += `<div class="m-section">
+      <div class="m-label">Call to Action</div>
+      <div class="m-timing">⏱ 🎯 CTA de Captação — converter seguidor em paciente</div>
+      <div class="m-block cta">${r.cta.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.cta.visual}</div>
+    </div>`;
+
+  } else if (t.id === 2 || t.id === 6) {
+    // Monólogos: hook + dev + cta
+    body += `<div class="m-section">
+      <div class="m-label">Hook de Abertura</div>
+      <div class="m-timing">⏱ Primeiros segundos — quem fica ou rola o feed</div>
+      <div class="m-block hook">${r.hook.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.hook.visual}</div>
+    </div>`;
+
+    body += `<div class="m-section">
+      <div class="m-label">Desenvolvimento</div>
+      <div class="m-timing">⏱ Conteúdo principal — educar, emocionar, conectar</div>
+      <div class="m-block">${r.dev.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.dev.visual}</div>
+    </div>`;
+
+    body += `<div class="m-section">
+      <div class="m-label">Call to Action</div>
+      <div class="m-timing">⏱ 🎯 CTA de Captação — converter seguidor em paciente</div>
+      <div class="m-block cta">${r.cta.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.cta.visual}</div>
+    </div>`;
+
+  } else {
+    // Temas 3,4,5: hook + dev + cta
+    body += `<div class="m-section">
+      <div class="m-label">Hook de Abertura</div>
+      <div class="m-timing">⏱ Primeiros segundos — quem fica ou rola o feed</div>
+      <div class="m-block hook">${r.hook.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.hook.visual}</div>
+    </div>`;
+
+    if (t.legenda) {
+      body += `<div class="m-section">
+        <div class="m-label">Legenda do Post</div>
+        <div class="m-block" style="border-color:rgba(255,140,0,0.2);background:rgba(255,140,0,0.04);color:#bbb;font-size:13px;">${t.legenda.replace(/\n/g,'<br>')}</div>
+      </div>`;
+    }
+
+    body += `<div class="m-section">
+      <div class="m-label">Desenvolvimento</div>
+      <div class="m-timing">⏱ Conteúdo principal — educar, emocionar, conectar</div>
+      <div class="m-block">${r.dev.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.dev.visual}</div>
+    </div>`;
+
+    const ctaColor = t.cta_tipo === 'engajamento' ? '💬 CTA de Engajamento — salvar, comentar, seguir' : '🎯 CTA de Captação — converter seguidor em paciente';
+    body += `<div class="m-section">
+      <div class="m-label">Call to Action</div>
+      <div class="m-timing">⏱ ${ctaColor}</div>
+      <div class="m-block cta">${r.cta.texto.replace(/\n/g,'<br>')}</div>
+      <div class="m-visual">🎥 ${r.cta.visual}</div>
+    </div>`;
+  }
+
+  // Refs
+  if (t.refs && t.refs.length) {
+    body += `<div class="refs"><div class="refs-title">Referências & Fontes</div>`;
+    t.refs.forEach(ref => {
+      body += `<a href="${ref.url}" target="_blank" rel="noopener" class="ref-link">
+        <div class="ref-ico">${ref.ico}</div>
+        <div class="ref-info"><div class="ref-name">${ref.nome}</div><div class="ref-desc">${ref.desc}</div></div>
+        <div class="ref-arrow">↗</div>
+      </a>`;
+    });
+    body += `</div>`;
+  }
+
+  document.getElementById('m-body').innerHTML = body;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('overlay')) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+renderGrid();
+</script>
+</body>
+</html>
